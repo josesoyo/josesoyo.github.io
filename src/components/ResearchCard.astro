@@ -1,0 +1,152 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import LiteYouTube from './LiteYouTube.astro';
+
+interface Props {
+	entry: CollectionEntry<'research'>;
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+
+const typeLabels: Record<typeof data.type, string> = {
+	paper: 'Artículo',
+	poster: 'Póster',
+	talk: 'Charla',
+	thesis: 'Tesis',
+	media: 'Prensa',
+};
+
+const stageLabels: Record<typeof data.stage, string> = {
+	eurecat: 'Eurecat',
+	'phd-virgo': 'Virgo / PhD',
+};
+
+const monthNames = [
+	'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+	'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
+];
+
+// "2025-10" -> "octubre de 2025"; "2022" -> "2022"
+function formatDate(date: string): string {
+	const [year, month] = date.split('-');
+	if (!month) return year;
+	return `${monthNames[Number(month) - 1]} de ${year}`;
+}
+
+// Resalta tu nombre en la lista de autores
+const authorsHtml = data.authors?.replace(
+	/(Jose M\. Gonzalez Castro)/,
+	'<strong>$1</strong>',
+);
+---
+
+<article class="research-card" data-type={data.type} data-stage={data.stage}>
+	<div class="research-card-head">
+		<span class={`research-badge research-badge-${data.type}`}>{typeLabels[data.type]}</span>
+		{data.date && <time datetime={data.date}>{formatDate(data.date)}</time>}
+		<span class="research-stage">{stageLabels[data.stage]}</span>
+	</div>
+
+	<h3>{data.title}</h3>
+	{data.venue && <p class="research-venue">{data.venue}</p>}
+	{authorsHtml && <p class="research-authors" set:html={authorsHtml}></p>}
+
+	<div class="research-body">
+		<Content />
+	</div>
+
+	{
+		data.youtubeId && (
+			<LiteYouTube id={data.youtubeId} title={data.title} start={data.youtubeStart} />
+		)
+	}
+
+	{
+		data.links.length > 0 && (
+			<ul class="research-links">
+				{data.links.map((link) => (
+					<li>
+						<a href={link.url} target="_blank" rel="noopener noreferrer" class="button small">
+							{link.label}
+						</a>
+					</li>
+				))}
+			</ul>
+		)
+	}
+</article>
+
+<style>
+	.research-card {
+		border-top: solid 1px var(--border-color, rgba(212, 212, 255, 0.1));
+		padding: 2em 0;
+	}
+
+	.research-card:first-child {
+		border-top: 0;
+		padding-top: 0;
+	}
+
+	.research-card h3 {
+		margin: 0.5em 0 0.25em 0;
+	}
+
+	.research-card-head {
+		align-items: center;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75em;
+		font-size: 0.8em;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+	}
+
+	.research-badge {
+		border-radius: 4px;
+		color: #242943;
+		font-weight: 600;
+		padding: 0.25em 0.6em;
+		background: #6fc3df;
+	}
+
+	.research-badge-talk { background: #8d82c4; color: #fff; }
+	.research-badge-paper { background: #6fc3df; }
+	.research-badge-poster { background: #87c5a4; }
+	.research-badge-thesis { background: #e7b788; }
+	.research-badge-media { background: #ec8d81; }
+
+	.research-stage,
+	.research-card time {
+		opacity: 0.7;
+	}
+
+	.research-venue {
+		font-style: italic;
+		margin: 0 0 0.25em 0;
+	}
+
+	.research-authors {
+		font-size: 0.9em;
+		opacity: 0.85;
+		margin: 0 0 0.75em 0;
+	}
+
+	.research-body :global(p) {
+		margin: 0 0 0.75em 0;
+	}
+
+	.research-links {
+		list-style: none;
+		margin: 1em 0 0 0;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5em;
+	}
+
+	.research-links li {
+		margin: 0;
+	}
+</style>

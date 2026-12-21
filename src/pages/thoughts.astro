@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Personal thoughts" mainClass="alt">
+	<section id="one">
+		<div class="inner">
+			<header class="major">
+				<h1>My thoughts</h1>
+			</header>
+			<p>My thoughts are personal, and I am not sure the world wants to hear them, but who knows, maybe one day I'll write them.</p>
+		</div>
+	</section>
+
+	<section id="two">
+		<div class="inner">
+			<header class="major">
+				<h2>Some not so useless places on the net</h2>
+			</header>
+			<span class="image main"><img src="/images/pic11.jpg" alt="" /></span>
+			<ul>
+				<li>Have you ever wanted to type faster? Take a typing speed test and learn to type faster at <a href="https://www.keybr.com/" target="_blank" rel="noopener noreferrer">Keybr</a>.</li>
+				<li><a href="https://www.pi.infn.it/~fdirenzo/" target="_blank" rel="noopener noreferrer">F. Di Renzo's home page</a>.</li>
+				<li>This webpage has been built on the template <a href="https://www.html5up.net" target="_blank" rel="noopener noreferrer">Forty by HTML5 UP</a>, used under the CCA 3.0 license (html5up.net/license).</li>
+				<li>Check <a href="https://www.flickr.com/photos/josesoyo" target="_blank" rel="noopener noreferrer">my Flickr page</a>.</li>
+			</ul>
+		</div>
+
+		<div class="inner">
+			<h3>Para no olvidar</h3>
+			<p>A veces me cuesta creer que haya gente que siga negando que esto pasó. Por este motivo no puedo no compartirlo y dejarlo aquí fijado.</p>
+			<p>
+				<a href="https://twitter.com/RestaurandoDign/status/1591432387384442882" target="_blank" rel="noopener noreferrer">Restaurando su dignidad (@RestaurandoDign), 12 de noviembre de 2022: fotografía restaurada del Sonderkommando</a>
+			</p>
+		</div>
+	</section>
+
+	<section id="three">
+		<div class="inner">
+			<h2>Malas prácticas</h2>
+			<p>
+				Llevo un tiempo que cada vez que leo un paper sobre IA en industria me quiero llevar las manos a la cabeza. Las prácticas que se aplican a los datos me preocupan: el test se aplica sobre los mismos datos de entrenamiento, cosa ok, pero en casos industriales, una medida y la siguiente lo más probable es que sean iguales. Del mismo modo no se suele usar un test de validación obtenido independientemente del test de entrenamiento/validación, haciendo que solo se aprendan sesgos y cualquier deriva en los datos no se pueda captar. Luego las matrices de confusión salen magníficas, <i>baia</i>.
+			</p>
+			<p>
+				Esto es de gran importancia entre la academia y la industria. Una explicación buena sobre errores típicos está en {' '}
+				<a href="https://alkaline-ml.com/2018-07-23-never-fit-on-test/" target="_blank" rel="noopener noreferrer">How to ensure model obsolescence (part 1): Fitting your test set and other terrible practices in ML</a> {' '}
+				y {' '}
+				<a href="https://alkaline-ml.com/2018-08-23-data-dredging/" target="_blank" rel="noopener noreferrer">How to ensure model obsolescence (part 2): Data dredging</a>.
+			</p>
+		</div>
+	</section>
+</BaseLayout>

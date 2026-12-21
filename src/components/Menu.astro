@@ -1,0 +1,16 @@
+---
+// Un único punto para añadir o quitar secciones del menú.
+const links = [
+	{ href: '/', label: 'Home' },
+	{ href: '/research.html', label: 'Research' },
+	{ href: '/teaching.html', label: 'Teaching' },
+	{ href: '/outreach.html', label: 'Outreach' },
+	{ href: '/thoughts.html', label: 'Personal Thoughts' },
+];
+---
+
+<nav id="menu">
+	<ul class="links">
+		{links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+	</ul>
+</nav>
