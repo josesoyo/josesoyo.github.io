@@ -1,0 +1,67 @@
+# Compila el sitio Astro y lo publica en GitHub Pages.
+#
+# - build: se ejecuta en cada push y en cada pull request. Solo comprueba que la web compila.
+# - deploy: se ejecuta solo cuando hay cambios en master (publicación real).
+#
+# Requisito en GitHub: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [master, refactor/astro]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Evita dos despliegues a la vez
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build site
+        run: npm run build
+
+      - name: Setup Pages
+        if: github.ref == 'refs/heads/master'
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        if: github.ref == 'refs/heads/master'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    # Solo publica desde master (push o ejecución manual), nunca desde la rama de trabajo ni desde pull requests
+    if: github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
