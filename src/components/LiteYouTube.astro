@@ -1,0 +1,91 @@
+---
+// Vídeo de YouTube "ligero": muestra la miniatura y solo carga el reproductor al hacer clic.
+// Así la página no descarga scripts ni cookies de YouTube hasta que alguien pulsa play.
+interface Props {
+	id: string;
+	title: string;
+	start?: number;
+}
+
+const { id, title, start = 0 } = Astro.props;
+---
+
+<div class="yt-lite" data-yt-id={id} data-yt-start={start} data-yt-title={title}>
+	<button type="button" class="yt-lite-play" aria-label={`Reproducir: ${title}`}>
+		<img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" />
+		<span class="fa fa-play-circle yt-lite-icon" aria-hidden="true"></span>
+	</button>
+</div>
+
+<script>
+	document.querySelectorAll<HTMLElement>('.yt-lite').forEach((el) => {
+		const button = el.querySelector('button');
+		button?.addEventListener('click', () => {
+			const id = el.dataset.ytId ?? '';
+			const start = el.dataset.ytStart ?? '0';
+			const iframe = document.createElement('iframe');
+			iframe.src = `https://www.youtube-nocookie.com/embed/${id}?start=${start}&autoplay=1`;
+			iframe.title = el.dataset.ytTitle ?? 'Vídeo de YouTube';
+			iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+			iframe.allowFullscreen = true;
+			el.replaceChildren(iframe);
+		});
+	});
+</script>
+
+<style>
+	.yt-lite {
+		position: relative;
+		width: 100%;
+		max-width: 40em;
+		aspect-ratio: 16 / 9;
+		margin: 1.5em 0;
+		background: #000;
+		overflow: hidden;
+	}
+
+	.yt-lite iframe {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		border: 0;
+	}
+
+	.yt-lite-play {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		padding: 0;
+		margin: 0;
+		border: 0;
+		background: none;
+		cursor: pointer;
+	}
+
+	.yt-lite-play img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+		opacity: 0.85;
+		transition: opacity 0.25s ease;
+	}
+
+	.yt-lite-play:hover img,
+	.yt-lite-play:focus-visible img {
+		opacity: 1;
+	}
+
+	.yt-lite-icon {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		font-size: 4em;
+		color: #fff;
+		text-shadow: 0 0 0.5em rgba(0, 0, 0, 0.6);
+		pointer-events: none;
+	}
+</style>

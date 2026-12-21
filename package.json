@@ -1,0 +1,28 @@
+{
+  "name": "josesoyo-github-io",
+  "version": "1.0.0",
+  "description": "This is my pesonal page created for INFN-Pisa server.  The page is still under construction and I don't have any idea if I will finish it one day.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/josesoyo/josesoyo.github.io.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/josesoyo/josesoyo.github.io/issues"
+  },
+  "homepage": "https://github.com/josesoyo/josesoyo.github.io#readme",
+  "private": "true",
+  "dependencies": {
+    "astro": "^7.5.2"
+  }
+}

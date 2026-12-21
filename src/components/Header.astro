@@ -1,0 +1,15 @@
+---
+interface Props {
+	// Clases de la cabecera original de Forty: "alt" (transparente sobre el banner) y "styleN" (color).
+	class?: string;
+}
+
+const { class: className = 'alt' } = Astro.props;
+---
+
+<header id="header" class={className}>
+	<a href="/" class="logo"><strong>Jose's personal page</strong> <span>by myself</span></a>
+	<nav>
+		<a href="#menu">Menu</a>
+	</nav>
+</header>

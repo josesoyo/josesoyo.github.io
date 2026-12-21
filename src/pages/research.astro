@@ -1,0 +1,248 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ResearchCard from '../components/ResearchCard.astro';
+
+// Más recientes primero. Las entradas sin fecha van al final.
+const entries = (await getCollection('research')).sort((a, b) =>
+	(b.data.date ?? '').localeCompare(a.data.date ?? ''),
+);
+
+const typeFilters = [
+	{ value: 'all', label: 'Todos' },
+	{ value: 'paper', label: 'Artículos' },
+	{ value: 'talk', label: 'Charlas' },
+	{ value: 'poster', label: 'Pósters' },
+	{ value: 'thesis', label: 'Tesis' },
+];
+
+const stageFilters = [
+	{ value: 'all', label: 'Todas las etapas' },
+	{ value: 'eurecat', label: 'Eurecat' },
+	{ value: 'phd-virgo', label: 'Virgo / PhD' },
+];
+---
+
+<BaseLayout title="Research" headerClass="alt style2" mainClass="alt">
+	<!-- Introducción y Eurecat -->
+	<section id="zero">
+		<div class="inner">
+			<header class="major">
+				<h1>Research</h1>
+			</header>
+			<p>
+				<a href="https://orcid.org/0000-0001-5522-259X" target="_blank" rel="noopener noreferrer"><u>My ORCID</u>: 0000-0001-5522-259X</a>
+			</p>
+
+			<header class="major">
+				<h2>Eurecat</h2>
+			</header>
+			<p>
+				Currently I am a researcher at Eurecat, The Technology Centre of Catalonia. I work within the {' '}
+				<a href="https://eurecat.org/en/field-of-knowledge/applied-artificial-intelligence/" target="_blank" rel="noopener noreferrer">Applied Artificial Intelligence Unit</a> {' '}
+				where I participate in different public and private projects.
+			</p>
+			<a href="https://eurecat.org/en" target="_blank" rel="noopener noreferrer" class="eurecat-logo">
+				<img src="/images/eurecat-logo.jpg" alt="Eurecat logo" />
+			</a>
+		</div>
+	</section>
+
+	<!-- Publicaciones y actividades (generadas desde src/content/research) -->
+	<section id="activity">
+		<div class="inner">
+			<header class="major">
+				<h2>Publicaciones y actividades</h2>
+			</header>
+
+			<div class="research-filters" role="group" aria-label="Filtrar por tipo">
+				{typeFilters.map((f) => (
+					<button type="button" class="research-filter" data-filter-type={f.value} aria-pressed={f.value === 'all' ? 'true' : 'false'}>
+						{f.label}
+					</button>
+				))}
+			</div>
+			<div class="research-filters" role="group" aria-label="Filtrar por etapa">
+				{stageFilters.map((f) => (
+					<button type="button" class="research-filter" data-filter-stage={f.value} aria-pressed={f.value === 'all' ? 'true' : 'false'}>
+						{f.label}
+					</button>
+				))}
+			</div>
+
+			<p class="research-count" aria-live="polite"></p>
+
+			<div class="research-list">
+				{entries.map((entry) => <ResearchCard entry={entry} />)}
+			</div>
+		</div>
+	</section>
+
+	<!-- Trayectoria previa -->
+	<section id="one">
+		<div class="inner">
+			<header class="major">
+				<h2>About my research in Pisa</h2>
+			</header>
+			<p>
+				During my PhD period in Pisa I was a member of the Virgo Pisa Group. This period, which goes from January 2015 until Summer 2018 when I defended my thesis, <b>Noise from stray light in interferometric gravitational wave detectors</b>, was supervised by Francesco Fidecaro.
+			</p>
+			<p>
+				You can find my thesis published on the {' '}
+				<a href="https://etd.adm.unipi.it/t/etd-06212018-133248/" target="_blank" rel="noopener noreferrer">Archivio digitale delle tesi discusse presso l'Università di Pisa</a>.
+			</p>
+		</div>
+	</section>
+
+	<section id="two" class="spotlights">
+		<section>
+			<a href="http://public.virgo-gw.eu/language/en/" target="_blank" rel="noopener noreferrer" class="image">
+				<img src="/images/virgo_location.jpg" alt="Virgo interferometer" data-position="center center" />
+			</a>
+			<div class="content">
+				<div class="inner">
+					<header class="major">
+						<h3>Virgo interferometer</h3>
+					</header>
+					<p>Virgo is located near Pisa.</p>
+					<p>Here you can find some useful links about Virgo:</p>
+					<ul>
+						<li>Visit <a href="http://www.virgo-gw.eu/" target="_blank" rel="noopener noreferrer">Virgo's webpage</a> where you can find a nice public page.</li>
+						<li><a href="http://virgopisa.df.unipi.it/" target="_blank" rel="noopener noreferrer">Virgo Pisa webpage</a></li>
+					</ul>
+				</div>
+			</div>
+		</section>
+		<section>
+			<a href="http://www.grawiton-gw.eu/" target="_blank" rel="noopener noreferrer" class="image">
+				<img src="/images/Logo_Marie-Curie.jpg" alt="GraWIToN logo" data-position="top center" />
+			</a>
+			<div class="content">
+				<div class="inner">
+					<header class="major">
+						<h3>GraWIToN project</h3>
+					</header>
+					<p>The GraWIToN project is a Marie Curie Action funded by the EC.</p>
+					<ul>
+						<li><a href="http://www.grawiton-gw.eu/" target="_blank" rel="noopener noreferrer">GraWIToN's webpage</a></li>
+						<li><a href="http://www.twitter.com/grawitons" target="_blank" rel="noopener noreferrer">GraWIToN ITN twitter</a></li>
+						<li>A day at the REA: <a href="https://www.facebook.com/Marie.Curie.Actions/posts/1769138929826299" target="_blank" rel="noopener noreferrer">FB post</a></li>
+					</ul>
+					<ul class="actions">
+						<li><a href="/outreach.html" class="button">Learn more</a></li>
+					</ul>
+				</div>
+			</div>
+		</section>
+	</section>
+
+	<section id="three">
+		<div class="inner">
+			<header class="major">
+				<h2>What I did in the past?</h2>
+			</header>
+			<p>
+				Before I moved to Pisa I was working as an Optical Engineer in a {' '}
+				<a href="http://www.servicevision.es" target="_blank" rel="noopener noreferrer">small company in Barcelona</a>.
+				There I was working to finish the design of a set of anamorphic lenses and prepare their production. (Do you want to know what anamorphic lenses are? {' '}
+				<a href="http://www.red.com/learn/red-101/anamorphic-lenses" target="_blank" rel="noopener noreferrer">check it here!</a>)
+			</p>
+			<p>If you want to take a look at what I was doing here, you have some links:</p>
+			<ul>
+				<li>Look at this short movie that we made with our prototypes of anamorphic lenses: <a href="https://www.youtube.com/watch?v=05PocIV6qyE" target="_blank" rel="noopener noreferrer">Link</a></li>
+				<li><a href="http://www.fdtimes.com/pdfs/articles/servicevision/Servicevision-FDTimesReprint300.pdf" target="_blank" rel="noopener noreferrer">Film and Digital Times: Servicevision</a></li>
+			</ul>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.eurecat-logo img {
+		display: block;
+		max-width: 16em;
+		margin: 1.5em 0;
+	}
+
+	.research-filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5em;
+		margin-bottom: 0.75em;
+	}
+
+	.research-filter {
+		background: transparent;
+		border: solid 1px rgba(212, 212, 255, 0.35);
+		border-radius: 4px;
+		color: inherit;
+		cursor: pointer;
+		font: inherit;
+		font-size: 0.85em;
+		padding: 0.4em 0.9em;
+		transition: background 0.2s ease, border-color 0.2s ease;
+	}
+
+	.research-filter:hover {
+		border-color: #9bf1ff;
+	}
+
+	.research-filter[aria-pressed='true'] {
+		background: #9bf1ff;
+		border-color: #9bf1ff;
+		color: #242943;
+	}
+
+	.research-count {
+		font-size: 0.85em;
+		opacity: 0.7;
+		margin: 0.5em 0 1em 0;
+	}
+
+	.research-list :global(.research-card[hidden]) {
+		display: none;
+	}
+</style>
+
+<script>
+	const typeButtons = document.querySelectorAll<HTMLButtonElement>('[data-filter-type]');
+	const stageButtons = document.querySelectorAll<HTMLButtonElement>('[data-filter-stage]');
+	const cards = document.querySelectorAll<HTMLElement>('.research-card');
+	const count = document.querySelector<HTMLElement>('.research-count');
+
+	let activeType = 'all';
+	let activeStage = 'all';
+
+	function applyFilters() {
+		let visible = 0;
+		cards.forEach((card) => {
+			const matchType = activeType === 'all' || card.dataset.type === activeType;
+			const matchStage = activeStage === 'all' || card.dataset.stage === activeStage;
+			const show = matchType && matchStage;
+			card.hidden = !show;
+			if (show) visible++;
+		});
+		if (count) count.textContent = `${visible} de ${cards.length} entradas`;
+	}
+
+	function setPressed(buttons: NodeListOf<HTMLButtonElement>, active: HTMLButtonElement) {
+		buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === active)));
+	}
+
+	typeButtons.forEach((button) =>
+		button.addEventListener('click', () => {
+			activeType = button.dataset.filterType ?? 'all';
+			setPressed(typeButtons, button);
+			applyFilters();
+		}),
+	);
+
+	stageButtons.forEach((button) =>
+		button.addEventListener('click', () => {
+			activeStage = button.dataset.filterStage ?? 'all';
+			setPressed(stageButtons, button);
+			applyFilters();
+		}),
+	);
+
+	applyFilters();
+</script>
