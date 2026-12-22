@@ -3,6 +3,7 @@ title: "Engineering for Mobility: IA aplicada a l'automoció"
 type: "talk"
 date: "2026-05"
 stage: "eurecat"
+outreach: true
 venue: "ETSEIB Alumni, Sala d'Actes de l'ETSEIB (UPC), Barcelona"
 links:
   - label: "Página del evento"

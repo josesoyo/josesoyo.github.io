@@ -3,6 +3,7 @@ title: "La intel·ligència artificial (IA) i l'automòbil"
 type: "talk"
 date: "2025-10"
 stage: "eurecat"
+outreach: true
 venue: "Col·legi d'Enginyers de Catalunya (COEC)"
 links:
   - label: "Noticia en EIC"
