@@ -37,7 +37,7 @@ function formatDate(date: string): string {
 
 // Resalta tu nombre en la lista de autores
 const authorsHtml = data.authors?.replace(
-	/(Jose M\. Gonzalez Castro)/,
+	/(Jose M\. Gonzalez Castro|J\. M\. Gonzalez Castro)/,
 	'<strong>$1</strong>',
 );
 ---
