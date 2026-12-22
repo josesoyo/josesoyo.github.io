@@ -21,6 +21,7 @@ const research = defineCollection({
 			.default([]),
 		youtubeId: z.string().optional(),
 		youtubeStart: z.number().optional(),
+		outreach: z.boolean().default(false),
 	}),
 });
 

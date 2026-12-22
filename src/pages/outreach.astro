@@ -1,6 +1,12 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LiteYouTube from '../components/LiteYouTube.astro';
+import ResearchCard from '../components/ResearchCard.astro';
+
+const eurecatOutreach = (await getCollection('research', ({ data }) => data.outreach)).sort((a, b) =>
+	(b.data.date ?? '').localeCompare(a.data.date ?? ''),
+);
 ---
 
 <BaseLayout title="Outreach" mainClass="alt">
@@ -10,65 +16,135 @@ import LiteYouTube from '../components/LiteYouTube.astro';
 				<h1>Outreach activities</h1>
 			</header>
 
-			<p>
-				During the last years I have done some outreach activities. I still remember some of these activities I did during my time in Pisa, and others I have simply forgotten.
-			</p>
+			<details class="outreach-section" open>
+				<summary>
+					<span class="outreach-section-title">Eurecat</span>
+					<span class="outreach-section-meta">{eurecatOutreach.length} activities</span>
+				</summary>
+				<div class="outreach-section-body">
+					{eurecatOutreach.map((entry) => <ResearchCard entry={entry} />)}
+				</div>
+			</details>
 
-			<div class="row">
-				<div class="6u 12u$(small)">
-					<h3>Notte dei ricercatori (Researcher's night)</h3>
+			<details class="outreach-section">
+				<summary>
+					<span class="outreach-section-title">Pisa / Virgo (2015 – 2018)</span>
+					<span class="outreach-section-meta">5 activities</span>
+				</summary>
+				<div class="outreach-section-body">
 					<p>
-						Each year, the last week of September, the European Researcher's Night is organized. In Tuscany several events are organized, and in the Virgo collaboration.
+						During the last years I have done some outreach activities. I still remember some of these activities I did during my time in Pisa, and others I have simply forgotten.
 					</p>
-					<ul>
-						<li><a href="http://public.virgo-gw.eu/notte-ricercatori-2016/" target="_blank" rel="noopener noreferrer">Sharper 2016 at EGO</a></li>
-						<li>Bright Toscana 2017 at Piazza Santa Caterina. That night at Virgo Pisa group we had the opportunity to explain gravitational waves to everybody who came to our stand.</li>
-					</ul>
-					<div class="10u">
-						<span class="image fit"><img src="/images/EGO_ResearchersNight2016.png" alt="Sharper 2016 at EGO" /></span>
+
+					<div class="row">
+						<div class="6u 12u$(small)">
+							<h3>Notte dei ricercatori (Researcher's night)</h3>
+							<p>
+								Each year, the last week of September, the European Researcher's Night is organized. In Tuscany several events are organized, and in the Virgo collaboration.
+							</p>
+							<ul>
+								<li><a href="http://public.virgo-gw.eu/notte-ricercatori-2016/" target="_blank" rel="noopener noreferrer">Sharper 2016 at EGO</a></li>
+								<li>Bright Toscana 2017 at Piazza Santa Caterina. That night at Virgo Pisa group we had the opportunity to explain gravitational waves to everybody who came to our stand.</li>
+							</ul>
+							<div class="10u">
+								<span class="image fit"><img src="/images/EGO_ResearchersNight2016.png" alt="Sharper 2016 at EGO" /></span>
+							</div>
+						</div>
+
+						<div class="6u$ 12u$(small)">
+							<h3>Internet Festival 2016</h3>
+							<p>Search for the photo and the post on the GraWIToN blog.</p>
+							<ul>
+								<li><a href="https://twitter.com/if_ttour/status/784658032919740416" target="_blank" rel="noopener noreferrer">IF T-tour: GraWIToN researchers starting the talk on gravitational waves (8 Oct 2016)</a></li>
+								<li><a href="https://twitter.com/ElenaCuoco/status/784661442813452288" target="_blank" rel="noopener noreferrer">Elena Cuoco: GraWIToN ESRs explain gravitational waves (8 Oct 2016)</a></li>
+							</ul>
+						</div>
+
+						<div class="10u 12u$(medium)">
+							<h3>Agencia EFE visita</h3>
+							<p>
+								In September 2017 a journalist from the Agency EFE came to do a report about the Virgo instrument. From the visit, the journalist wrote an article that was published in many Spanish newspapers. {' '}
+								<a href="https://www.efe.com/efe/espana/portada/el-oido-gigante-que-rastrea-las-olas-del-universo-desde-centro-de-italia/10010-3435704" target="_blank" rel="noopener noreferrer">Link to the news from EFE</a>
+							</p>
+							<LiteYouTube id="MMrEPOGVUuo" title="Agencia EFE: visita al experimento Virgo" />
+						</div>
+
+						<div class="6u 12u$(small)">
+							<h3>GraWIToN newsletters</h3>
+							<p>As part of our duties within the GraWIToN project I have been writing some newsletters explaining my experience:</p>
+							<ul>
+								<li><a href="http://www.grawiton-gw.eu/index.php/editorialjan2015menu/esr-6-jose-gonzalez" target="_blank" rel="noopener noreferrer">The first one was done a few months after I started my PhD.</a></li>
+								<li><a href="http://www.grawiton-gw.eu/index.php/june-2015/esr-6-jose-gonzales" target="_blank" rel="noopener noreferrer">The second one was written a few months after the first one.</a></li>
+								<li><a href="http://www.grawiton-gw.eu/index.php/may-2016/jose-gonzalez" target="_blank" rel="noopener noreferrer">The third was written one year after the first one.</a></li>
+							</ul>
+						</div>
+
+						<div class="6u$ 12u$(small)">
+							<h3>GraWIToN school</h3>
+							<p>During the last GraWIToN school we had an outreach day with the visit of a class from the high school Antonio Pesenti, in Cascina.</p>
+							<div class="10u">
+								<span class="image fit"><img src="/images/grawiton_school6.jpg" alt="GraWIToN school outreach day" /></span>
+							</div>
+							<p>
+								Read more at {' '}
+								<a href="http://blog.grawiton-gw.eu/index.php/2016/11/25/esr-meeting-high-school-students/" target="_blank" rel="noopener noreferrer">GraWIToN's blog</a>.
+							</p>
+						</div>
 					</div>
 				</div>
-
-				<div class="6u$ 12u$(small)">
-					<h3>Internet Festival 2016</h3>
-					<p>Search for the photo and the post on the GraWIToN blog.</p>
-					<ul>
-						<li><a href="https://twitter.com/if_ttour/status/784658032919740416" target="_blank" rel="noopener noreferrer">IF T-tour: GraWIToN researchers starting the talk on gravitational waves (8 Oct 2016)</a></li>
-						<li><a href="https://twitter.com/ElenaCuoco/status/784661442813452288" target="_blank" rel="noopener noreferrer">Elena Cuoco: GraWIToN ESRs explain gravitational waves (8 Oct 2016)</a></li>
-					</ul>
-				</div>
-
-				<div class="10u 12u$(medium)">
-					<h3>Agencia EFE visita</h3>
-					<p>
-						In September 2017 a journalist from the Agency EFE came to do a report about the Virgo instrument. From the visit, the journalist wrote an article that was published in many Spanish newspapers. {' '}
-						<a href="https://www.efe.com/efe/espana/portada/el-oido-gigante-que-rastrea-las-olas-del-universo-desde-centro-de-italia/10010-3435704" target="_blank" rel="noopener noreferrer">Link to the news from EFE</a>
-					</p>
-					<LiteYouTube id="MMrEPOGVUuo" title="Agencia EFE: visita al experimento Virgo" />
-				</div>
-
-				<div class="6u 12u$(small)">
-					<h3>GraWIToN newsletters</h3>
-					<p>As part of our duties within the GraWIToN project I have been writing some newsletters explaining my experience:</p>
-					<ul>
-						<li><a href="http://www.grawiton-gw.eu/index.php/editorialjan2015menu/esr-6-jose-gonzalez" target="_blank" rel="noopener noreferrer">The first one was done a few months after I started my PhD.</a></li>
-						<li><a href="http://www.grawiton-gw.eu/index.php/june-2015/esr-6-jose-gonzales" target="_blank" rel="noopener noreferrer">The second one was written a few months after the first one.</a></li>
-						<li><a href="http://www.grawiton-gw.eu/index.php/may-2016/jose-gonzalez" target="_blank" rel="noopener noreferrer">The third was written one year after the first one.</a></li>
-					</ul>
-				</div>
-
-				<div class="6u$ 12u$(small)">
-					<h3>GraWIToN school</h3>
-					<p>During the last GraWIToN school we had an outreach day with the visit of a class from the high school Antonio Pesenti, in Cascina.</p>
-					<div class="10u">
-						<span class="image fit"><img src="/images/grawiton_school6.jpg" alt="GraWIToN school outreach day" /></span>
-					</div>
-					<p>
-						Read more at {' '}
-						<a href="http://blog.grawiton-gw.eu/index.php/2016/11/25/esr-meeting-high-school-students/" target="_blank" rel="noopener noreferrer">GraWIToN's blog</a>.
-					</p>
-				</div>
-			</div>
+			</details>
 		</div>
 	</section>
 </BaseLayout>
+
+<style>
+	.outreach-section {
+		border: solid 1px rgba(212, 212, 255, 0.2);
+		border-radius: 4px;
+		background: rgba(212, 212, 255, 0.03);
+		margin-bottom: 1.5em;
+	}
+
+	.outreach-section summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1em;
+		padding: 1em 1.25em;
+		cursor: pointer;
+		list-style: none;
+		user-select: none;
+	}
+
+	.outreach-section summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.outreach-section summary::before {
+		content: '▸';
+		color: #9bf1ff;
+		font-size: 1.1em;
+		transition: transform 0.2s ease;
+	}
+
+	.outreach-section[open] summary::before {
+		transform: rotate(90deg);
+	}
+
+	.outreach-section-title {
+		flex: 1;
+		font-size: 1.25em;
+		font-weight: 600;
+		letter-spacing: 0.05em;
+	}
+
+	.outreach-section-meta {
+		font-size: 0.85em;
+		opacity: 0.7;
+	}
+
+	.outreach-section-body {
+		padding: 0.5em 1.25em 1.25em;
+		border-top: solid 1px rgba(212, 212, 255, 0.12);
+	}
+</style>
